@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./dist/output.css">
+  <title>ORION Agency | Landing Pages Ultra-Performantes</title>
+  <style>
+    /* Classes de transition globale pour le scroll-animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-600 { transition-delay: 600ms; }
+
+    /* Animation CSS pour le carrousel d'images du Hero */
+    @keyframes crossfade {
+      0%, 25% { opacity: 1; }
+      33%, 92% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .slide-1 { animation: crossfade 12s infinite 0s; }
+    .slide-2 { animation: crossfade 12s infinite 4s; opacity: 0; }
+    .slide-3 { animation: crossfade 12s infinite 8s; opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans antialiased selection:bg-blue-800 selection:text-neutral-900">
+
+  <!-- NAVIGATION -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-900 px-4 sm:px-6 py-3 sm:py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 sm:gap-5 tracking-wider text-white">
+        <img src="./images/Logo icon noir.png" alt="ORION Logo" class="rounded-full h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 object-cover shrink-0">
+        <div class="text-lg sm:text-xl font-black text-white">
+          ORION<span class="text-blue-500">.</span>
+        </div>
+      </div>
+      
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-400">
+        <a href="#features" class="hover:text-white transition-colors">Bénéfices</a>
+        <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+        <a href="#testimonials" class="hover:text-white transition-colors">Témoignages</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Tarifs</a>
+      </nav>
+
+      <div class="shrink-0">
+        <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20souhaite%20propulser%20mon%20business%20!" target="_blank" class="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold bg-neutral-100 text-neutral-950 rounded-lg transition-all duration-300 hover:scale-105 hover:bg-blue-600 hover:text-white">
+          Discuter <span class="hidden sm:inline-block ml-1">sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH INTEGRATED AUTOMATIC CAROUSEL -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 pt-28 sm:pt-36 pb-16 lg:pb-24">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute -top-40 -left-40 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/10 rounded-full blur-[128px] animate-pulse duration-[6000ms]"></div>
+      <div class="absolute bottom-10 right-10 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/5 rounded-full blur-[128px]"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center z-10 w-full">
+      <div class="text-left order-2 lg:order-1 reveal active">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] sm:text-xs font-medium text-neutral-400 mb-4 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+          Disponibilité instantanée sur WhatsApp
+        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] mb-4 sm:mb-6">
+          Transformez vos visiteurs en 
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-neutral-100 via-neutral-200 to-blue-600">
+            Clients Fidèles
+          </span>
+        </h1>
+        <p class="text-sm sm:text-base lg:text-lg text-neutral-400 max-w-xl mb-8 sm:mb-10">
+          Des landing pages pensées pour la conversion. Un design minimaliste, des interactions fluides et un canal de contact direct pour lancer votre projet en moins de 2 minutes.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-start items-center w-full">
+          <a href="#pricing" class="group relative inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-neutral-100 text-neutral-950 font-semibold rounded-xl transition-all duration-300 ease-in-out hover:scale-105 hover:bg-blue-600 hover:text-white w-full sm:w-auto text-sm sm:text-base">
+            Voir les tarifs
+          </a>
+          <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20souhaite%20lancer%20un%20projet%20de%20landing%20page." target="_blank" class="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-blue-500/10 border border-blue-500/30 text-blue-400 font-semibold rounded-xl transition-all duration-300 hover:bg-blue-500 hover:text-neutral-950 hover:scale-105 w-full sm:w-auto text-sm sm:text-base">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.975 14.063.953 11.453.953 6.017.953 1.593 5.321 1.59 10.75c-.001 1.674.452 3.306 1.311 4.745L1.925 20.17l4.722-1.016z"/></svg>
+            Lancer l'appel WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- AUTOMATIC CAROUSEL CONTAINER -->
+      <div class="relative w-full flex items-center justify-center order-1 lg:order-2 px-2 sm:px-0 reveal active delay-200">
+        <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 opacity-20 blur-xl"></div>
+        <div class="relative w-full aspect-[16/10] border border-neutral-800 bg-neutral-900/50 backdrop-blur-sm p-1.5 sm:p-2 rounded-2xl shadow-2xl overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 flex items-center gap-1.5 px-3 py-2 border-b border-neutral-800 bg-neutral-900 z-20">
+            <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-neutral-700"></div>
+          </div>
+          
+          <!-- Slides Wrapper -->
+          <div class="relative w-full h-full pt-6">
+            <!-- Slide 1 -->
+            <img src="./images/Image 02.png" alt="Interface Analytique ORION" class="slide-1 absolute inset-0 mt-7 w-full h-[90%] object-cover rounded-xl filter grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
+            <!-- Slide 2 -->
+            <img src="./images/Image 01.png" alt="Aperçu Mobile Épuré" class="slide-2 absolute inset-0 mt-7 w-full h-[90%] object-cover rounded-xl filter grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
+            <!-- Slide 3 -->
+            <img src="images/Image 04.png" alt="Optimisation Taux Conversion" class="slide-3 absolute inset-0 mt-7 w-full h-[90%] object-cover rounded-xl filter grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
+             <!-- Slide 4 -->
+            <img src="images/Image 03.png" alt="Optimisation Taux Conversion" class="slide-3 absolute inset-0 mt-7 w-full h-[90%] object-cover rounded-xl filter grayscale contrast-125 hover:grayscale-0 transition-all duration-300">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION BÉNÉFICES -->
+  <section id="features" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-950">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 sm:mb-16 reveal">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Pourquoi choisir ORION ?</h2>
+        <p class="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto">Chaque pixel est optimisé pour maximiser votre retour sur investissement.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/50 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 group reveal">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5 sm:mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+          </div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Vitesse Absolue</h3>
+          <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">Chargement en moins de 0.5s. Moins d'attente signifie directement plus de ventes enregistrées.</p>
+        </div>
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/50 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 group reveal delay-200">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-5 sm:mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /></svg>
+          </div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Psychologie de Vente</h3>
+          <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">Structure narrative et copywriting taillés spécifiquement pour lever chaque objection client.</p>
+        </div>
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/50 border border-neutral-800 hover:border-neutral-700 transition-all duration-300 group reveal delay-400">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 sm:mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75" /></svg>
+          </div>
+          <h3 class="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">Micro-Animations CRO</h3>
+          <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">Des animations interactives discrètes conçues pour guider naturellement l'œil vers l'action.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION PORTFOLIO -->
+<section id="portfolio" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-900/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-4 reveal">
+        <div class="text-left">
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Nos Réalisations</h2>
+          <p class="text-sm sm:text-base text-neutral-400 max-w-xl">Explorez nos derniers projets. Cliquez pour agrandir le design ou visitez directement le site actif pour tester les performances en direct.</p>
+        </div>
+        <div class="mt-2 md:mt-0 self-start md:self-auto">
+          <span class="text-[10px] sm:text-xs font-bold text-blue-600 tracking-widest uppercase border-b border-blue-400/30 pb-1.5">Taux de conversion moyen : +34%</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <div class="group relative rounded-2xl border border-neutral-800 bg-neutral-950 overflow-hidden shadow-xl transition-all duration-300 reveal">
+          <div class="relative overflow-hidden aspect-[16/10] w-full bg-neutral-900">
+            <img src="./images/VapourCloud _ Premium Puffs - Google Chrome 23_06_2026 00_41_56.png" alt="SaaS" class="w-full h-full object-cover filter grayscale contrast-115 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0">
+            
+            <div class="absolute inset-0 bg-neutral-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 p-4 z-20">
+              <button onclick="openLightbox('./images/VapourCloud _ Premium Puffs - Google Chrome 23_06_2026 00_41_56.png', 'Apex Dashboard - SaaS FinTech')" class="w-48 text-center bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-neutral-700 backdrop-blur-sm transition-all">
+                Agrandir l'image
+              </button>
+              <a href="https://mujing22.github.io/puffs_landing_page/" target="_blank" class="w-48 text-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-1.5">
+                Visiter le site actif 
+              </a>
+            </div>
+            
+            <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-neutral-900/80 backdrop-blur-md border border-neutral-800 text-blue-400 text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full z-10">SaaS FinTech</span>
+          </div>
+          <div class="p-5 sm:p-6 border-t border-neutral-900">
+            <h3 class="text-lg sm:text-xl font-bold text-white">Apex Dashboard</h3>
+            <p class="text-neutral-400 text-xs sm:text-sm mt-1">Refonte complète axée sur la capture de leads qualifiés et infrastructure analytique.</p>
+          </div>
+        </div>
+
+        <div class="group relative rounded-2xl border border-neutral-800 bg-neutral-950 overflow-hidden shadow-xl transition-all duration-300 reveal delay-200">
+  <div class="relative overflow-hidden aspect-[16/10] w-full bg-neutral-900">
+    <!-- Image de capture du projet -->
+    <img src="./images/Centre Hospitalier - Votre Santé, Notre Priorité - Google Chrome 23_06_2026 00_00_16.png" alt="Centre Hospitalier - Nouvelle Horizon" class="w-full h-full object-cover filter grayscale contrast-115 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:grayscale-0">
+    
+    <!-- Overlay interactif au survol -->
+    <div class="absolute inset-0 bg-neutral-950/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 p-4 z-20">
+      <!-- Correction du chemin (retrait du 'src:') et mise à jour du titre de la lightbox -->
+      <button onclick="openLightbox('./images/Centre Hospitalier - Votre Santé, Notre Priorité - Google Chrome 23_06_2026 00_00_16.png', 'Nouvelle Horizon - Centre Hospitalier')" class="w-48 text-center bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl border border-neutral-700 backdrop-blur-sm transition-all">
+        Agrandir l'image
+      </button>
+      <!-- Vrai lien vers GitHub Pages -->
+      <a href="https://mujing22.github.io/hospital_landing_pages/" target="_blank" class="w-48 text-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-lg flex items-center justify-center gap-1.5">
+        Visiter le site actif 
+      </a>
+    </div>
+
+    <!-- Badge thématique mis à jour -->
+    <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-neutral-900/80 backdrop-blur-md border border-neutral-800 text-emerald-400 text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full z-10">Santé & Médical</span>
+  </div>
+  
+  <div class="p-5 sm:p-6 border-t border-neutral-900">
+    <h3 class="text-lg sm:text-xl font-bold text-white">Nouvelle Horizon</h3>
+    <p class="text-neutral-400 text-xs sm:text-sm mt-1">Alerte santé en 1 clic et prise de rendez-vous optimisée.</p>
+  </div>
+</div>
+
+      </div>
+    </div>
+
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden bg-neutral-950/95 backdrop-blur-lg flex-col items-center justify-center p-4 sm:p-6 transition-all duration-300">
+    <button class="absolute top-6 right-6 text-neutral-400 hover:text-white text-3xl font-light">&times;</button>
+    <div class="relative max-w-5xl max-h-[80vh] w-full flex items-center justify-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-neutral-800 shadow-2xl">
+    </div>
+    <p id="lightbox-caption" class="text-sm text-neutral-400 mt-4 tracking-wide font-medium"></p>
+  </div>
+    <script>
+      // Fonctions pour la Lightbox des réalisations
+    function openLightbox(imageSrc, titleText) {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      
+      lightboxImg.src = imageSrc;
+      lightboxImg.alt = titleText;
+      lightboxCaption.innerText = titleText;
+      
+      // Affiche la modale avec flex
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden'; // Bloque le scroll du site derrière
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.style.display = 'none';
+      document.body.style.overflow = 'auto'; // Réactive le scroll du site
+    }
+    </script>
+  </section>
+
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden bg-neutral-950/95 backdrop-blur-lg flex-col items-center justify-center p-4 sm:p-6 transition-all duration-300">
+    <button class="absolute top-6 right-6 text-neutral-400 hover:text-white text-3xl font-light transition-colors">&times;</button>
+    <div class="relative max-w-5xl max-h-[80vh] w-full flex items-center justify-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[75vh] object-contain rounded-xl border border-neutral-800 shadow-2xl">
+    </div>
+    <p id="lightbox-caption" class="text-sm text-neutral-400 mt-4 tracking-wide font-medium"></p>
+  </div>
+  <!-- NEW SECTION TÉMOIGNAGES -->
+  <section id="testimonials" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-950">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 sm:mb-16 reveal">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Ce qu'en disent nos partenaires</h2>
+        <p class="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto">La confiance ne se donne pas, elle se construit à travers des résultats mesurables.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Témoignage 1 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/30 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 flex flex-col justify-between reveal">
+          <p class="text-neutral-300 text-sm sm:text-base italic leading-relaxed">
+            "Grâce à ORION, notre campagne WhatsApp a explosé. Le taux de réponse est impressionnant et la page se charge en un clin d’œil sur mobile."
+          </p>
+          <div class="mt-6 flex items-center gap-3 border-t border-neutral-900 pt-4">
+            <div class="w-10 h-10 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400 font-bold text-sm">PM</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Patrick M.</div>
+              <div class="text-[11px] text-neutral-500">Directeur de Boutique Mobile</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 2 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/30 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 flex flex-col justify-between reveal delay-200">
+          <p class="text-neutral-300 text-sm sm:text-base italic leading-relaxed">
+            "Le copywriting de la formule Performance a parfaitement ciblé nos prospects. Le lien direct vers WhatsApp convertit bien mieux qu'un formulaire classique."
+          </p>
+          <div class="mt-6 flex items-center gap-3 border-t border-neutral-900 pt-4">
+            <div class="w-10 h-10 rounded-full bg-purple-600/20 flex items-center justify-center text-purple-400 font-bold text-sm">AK</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Arlette K.</div>
+              <div class="text-[11px] text-neutral-500">Fondatrice Tech Start-up</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Témoignage 3 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-900/30 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 flex flex-col justify-between reveal delay-400">
+          <p class="text-neutral-300 text-sm sm:text-base italic leading-relaxed">
+            "Une exécution impeccable et un code propre avec Tailwind. Idéal pour monitorer l'efficacité de nos Facebook Ads locales."
+          </p>
+          <div class="mt-6 flex items-center gap-3 border-t border-neutral-900 pt-4">
+            <div class="w-10 h-10 rounded-full bg-emerald-600/20 flex items-center justify-center text-emerald-400 font-bold text-sm">JM</div>
+            <div>
+              <div class="text-sm font-semibold text-white">Jean-Marc L.</div>
+              <div class="text-[11px] text-neutral-500">Responsable Logistique</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TARIFICATION -->
+  <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-900/20">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 sm:mb-20 reveal">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Des Tarifs Clairs, Commandés par Chat</h2>
+        <p class="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto">Cliquez sur une formule pour ouvrir directement notre fil de discussion WhatsApp.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-6 xl:gap-8 items-stretch pt-4">
+        <!-- PLAN 1 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-950 border border-neutral-800 flex flex-col justify-between transition-all duration-300 hover:border-neutral-700 relative reveal">
+          <div>
+            <div class="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2">Startup</div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-4">Essentiel</h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-3xl sm:text-4xl font-extrabold text-white">50-80$</span>
+              <span class="text-neutral-500 text-xs sm:text-sm">/unique</span>
+            </div>
+            <p class="text-neutral-400 text-xs sm:text-sm mb-6 sm:mb-8">Parfait pour valider une offre ou lancer un nouveau produit sur le marché rapidement.</p>
+            <ul class="space-y-3.5 border-t border-neutral-900 pt-6 text-xs sm:text-sm text-neutral-300">
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Landing Page Mono-produit</li>
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Intégration Tailwind CSS</li>
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Optimisation Mobile</li>
+            </ul>
+          </div>
+          <div class="mt-8">
+            <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20suis%20intéressé%20par%20la%20formule%20Essentiel%20à%2050-80$." target="_blank" class="inline-flex items-center justify-center w-full py-3 px-4 bg-neutral-900 border border-neutral-800 text-white text-sm font-medium rounded-xl hover:bg-neutral-800 transition-all duration-300">
+              Commander via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- PLAN 2 (Mis en avant) -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-950 border-2 border-blue-500 flex flex-col justify-between transition-all duration-300 shadow-[0_0_32px_rgba(37,99,235,0.15)] relative transform md:-translate-y-4 order-first md:order-none mb-4 md:mb-0 reveal delay-200">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-500 text-neutral-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full">Recommandé</div>
+          <div>
+            <div class="text-[10px] sm:text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">Croissance</div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-4">Performance</h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-4xl sm:text-5xl font-extrabold text-white">100-120$</span>
+              <span class="text-neutral-500 text-xs sm:text-sm">/unique</span>
+            </div>
+            <p class="text-neutral-400 text-xs sm:text-sm mb-6 sm:mb-8">Notre cœur d'expertise. Conçu spécifiquement pour maximiser l'efficacité de vos campagnes publicitaires.</p>
+            <ul class="space-y-3.5 border-t border-neutral-900 pt-6 text-xs sm:text-sm text-neutral-300">
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Structure psychologique avancée</li>
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Copywriting professionnel inclus</li>
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Tracking Analytics & Pixels</li>
+            </ul>
+          </div>
+          <div class="mt-8">
+            <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20souhaite%20lancer%20le%20Plan%20Performance%20à%20100-120$." target="_blank" class="group inline-flex items-center justify-center w-full py-3.5 px-4 bg-blue-500 text-neutral-950 text-sm font-bold rounded-xl hover:bg-blue-400 hover:scale-[1.02] transition-all duration-300 shadow-md">
+              Démarrer le Plan Performance
+            </a>
+          </div>
+        </div>
+
+        <!-- PLAN 3 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-neutral-950 border border-neutral-800 flex flex-col justify-between transition-all duration-300 hover:border-neutral-700 relative reveal delay-400">
+          <div>
+            <div class="text-[10px] sm:text-xs font-bold text-neutral-400 uppercase tracking-widest mb-2">Grand Compte</div>
+            <h3 class="text-xl sm:text-2xl font-bold mb-4">Sur Mesure</h3>
+            <div class="flex items-baseline gap-1 mb-6">
+              <span class="text-3xl sm:text-4xl font-extrabold text-white">Sur devis</span>
+            </div>
+            <p class="text-neutral-400 text-xs sm:text-sm mb-6 sm:mb-8">Pour les entreprises ayant des besoins complexes d'infrastructure et d'intégration CRM personnalisés.</p>
+            <ul class="space-y-3.5 border-t border-neutral-900 pt-6 text-xs sm:text-sm text-neutral-300">
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Next.js / Framer Motion</li>
+              <li class="flex items-center gap-3"><svg class="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M4.5 12.75l6 6 9-13.5"/></svg> Synchronisation CRM</li>
+            </ul>
+          </div>
+          <div class="mt-8">
+            <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20souhaite%20obtenir%20un%20devis%20Sur%20Mesure%20pour%20mon%20entreprise." target="_blank" class="inline-flex items-center justify-center w-full py-3 px-4 bg-neutral-900 border border-neutral-800 text-white text-sm font-medium rounded-xl hover:bg-neutral-800 transition-all duration-300">
+              Discuter avec l'équipe
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CONTACT DIRECT -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-950">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="mb-10 sm:mb-12 reveal">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4">Prêt à Dominer votre Marché ?</h2>
+        <p class="text-xs sm:text-sm lg:text-base text-neutral-400 max-w-lg mx-auto">Plus besoin de remplir de longs formulaires. Cliquez ci-dessous pour ouvrir une conversation sécurisée et directe avec notre expert CRO principal.</p>
+      </div>
+
+      <div class="bg-neutral-900/40 border-2 border-blue-500/30 p-6 sm:p-10 rounded-3xl max-w-xl mx-auto shadow-2xl relative overflow-hidden backdrop-blur-md reveal">
+        <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
+        
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mx-auto mb-5 sm:mb-6 shadow-inner animate-pulse">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.975 14.063.953 11.453.953 6.017.953 1.593 5.321 1.59 10.75c-.001 1.674.452 3.306 1.311 4.745L1.925 20.17l4.722-1.016z"/></svg>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Analyse Gratuite en direct</h3>
+        <p class="text-neutral-400 text-xs sm:text-sm mb-6 sm:mb-8 max-w-sm mx-auto">Un expert analyse vos canaux d’acquisition actuels et répond à vos questions en moins de 15 minutes.</p>
+
+        <a href="https://wa.me/243815513292?text=Bonjour%20ORION,%20je%20souhaite%20profiter%20de%20l'analyse%20gratuite%20de%20mon%20projet." target="_blank" class="w-full inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-blue-500 text-neutral-950 text-sm sm:text-base font-black rounded-xl transition-all duration-300 ease-in-out hover:scale-105 hover:bg-blue-400 hover:shadow-[0_0_32px_rgba(59,130,246,0.4)]">
+          Discuter instantanément
+        </a>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-6 text-[11px] sm:text-xs text-neutral-500">
+          <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> Réponse en &lt; 15 min</span>
+          <span class="hidden sm:inline">•</span>
+          <span>100% Sans engagement</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 sm:py-12 px-4 sm:px-6 border-t border-neutral-900 bg-neutral-950 text-center text-[11px] sm:text-xs text-neutral-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>&copy; 2026 ORION Agency. Tous droits réservés. Conçu pour convertir via messagerie instantanée.</div>
+      <div class="flex gap-4 sm:gap-6">
+        <a href="mentions-legales.html" class="hover:text-neutral-300 transition-colors">Mentions légales</a>
+        <a href="confidentialite.html" class="hover:text-neutral-300 transition-colors">Confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT POUR LES ANIMATIONS EN SCROLL (INTERSECTION OBSERVER) -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+
+</body>
+</html>
